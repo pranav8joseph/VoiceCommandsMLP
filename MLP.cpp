@@ -239,7 +239,7 @@ std::vector<std::string> commands = {"startPlaylist", "pause", "skip", "back", "
 
     double learningRate = 0.001; //0.08
 
-    int epochs = 21507 + 1; 
+    int epochs = 215 + 1; 
     double prevTotalLoss = 215.07; 
     std::cout << "data initialized" << std::endl; 
 
@@ -250,7 +250,7 @@ std::vector<std::string> commands = {"startPlaylist", "pause", "skip", "back", "
         double avgGradOutputWeights = 0.0; 
         double avgGradOutputBias = 0.0; 
         for (int x=0; x < z.size(); x++) {
-            // std::cout << "input " << x+1 << std::endl; 
+            std::cout << "input " << x+1 << std::endl; 
             // forward propagation 
 
             // 1) First hidden layer
@@ -282,11 +282,11 @@ std::vector<std::string> commands = {"startPlaylist", "pause", "skip", "back", "
             }
             
 
-            // std::cout << std::endl; 
+            std::cout << std::endl; 
             // caluclate loss 
             double loss = categoricalCrossEntropyLoss(targets[x], output); 
             totalLoss += loss; 
-            // std::cout << "loss caluclated: " << loss << std::endl; 
+            std::cout << "loss caluclated: " << loss << std::endl; 
             // backward propagation 
             // NOTE: tommorrow use stochastic gradient descent from blue CAE notebook it will work
             // output layer first 
@@ -400,7 +400,7 @@ std::vector<std::string> commands = {"startPlaylist", "pause", "skip", "back", "
 
 
 
-        if (epoch % 250 == 0) {
+        if (epoch % 150 == 0) {
             // hidden 1 weights
             std::cout << "total loss for epoch " << epoch << ": " << totalLoss << std::endl; 
             std::this_thread::sleep_for(std::chrono::seconds(10));
@@ -486,7 +486,7 @@ std::vector<std::string> commands = {"startPlaylist", "pause", "skip", "back", "
             for (int x=0; x < softmaxBias.size(); x++) {
                 std::cout << softmaxBias[x] << ", "; 
             }
-            // std::cout << std::endl << "FINAL LOSS AT EPOCH " << epoch << ": " << totalLoss << std::endl; 
+            std::cout << std::endl << "FINAL LOSS AT EPOCH " << epoch << ": " << totalLoss << std::endl; 
             break; 
         }
         
@@ -502,7 +502,7 @@ std::vector<std::string> commands = {"startPlaylist", "pause", "skip", "back", "
     saveWeights(softmaxWeights, "MLPparams/outputWeights.txt"); 
     saveBias(softmaxBias, "MLPparams/outputBias.txt"); 
     // done!
-    // std::cout << std::endl << "### " << (hiddenWeights1.size() * hiddenWeights1[1].size()) + (hiddenWeights2.size() * hiddenWeights2[1].size()) + (softmaxWeights.size() * softmaxWeights[1].size()) + (hiddenBias1.size() + hiddenBias2.size() + softmaxBias.size()) << " NETWORK PARAMETERS ###"; 
-    // std::cout << std::endl << "---------------------------------------------------" << std::endl << "-----------------TRAINING COMPLETE-----------------" << std::endl << "---------------------------------------------------"; 
+    std::cout << std::endl << "### " << (hiddenWeights1.size() * hiddenWeights1[1].size()) + (hiddenWeights2.size() * hiddenWeights2[1].size()) + (softmaxWeights.size() * softmaxWeights[1].size()) + (hiddenBias1.size() + hiddenBias2.size() + softmaxBias.size()) << " NETWORK PARAMETERS ###"; 
+    std::cout << std::endl << "---------------------------------------------------" << std::endl << "-----------------TRAINING COMPLETE-----------------" << std::endl << "---------------------------------------------------"; 
     return 0;
 }
