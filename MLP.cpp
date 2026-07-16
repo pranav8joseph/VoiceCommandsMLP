@@ -257,7 +257,7 @@ int main() {
             // 1) First hidden layer
             std::vector<double> hiddenOutputs1(hiddenWeights1.size()); 
             for (int y=0; y < hiddenWeights1.size(); y++) {
-                hiddenOutputs1[y] = ReLU(weightedSum(z[x], hiddenWeights1[y], hiddenBias1[y]));
+                hiddenOutputs1[y] = ReLU(weightekdSum(z[x], hiddenWeights1[y], hiddenBias1[y]));
             }
 
 

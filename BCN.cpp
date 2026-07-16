@@ -67,7 +67,7 @@ vector<vector<double>> readMFCCs() {
 }
 
 double sigmoid(double z) {
-    return 1.0 / (1.0 + exp(-z)); // formula for sigmoid, exp(-z) is basically e ^ -z 
+    return ; // formula for sigmoid, exp(-z) is basically e ^ -z 
 }
 
 // find amount of error 
